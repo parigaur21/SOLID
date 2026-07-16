@@ -10,4 +10,13 @@ public class PaymentResult {
     public boolean isSuccess() {
         return success;
     }
+
+    public String getStatus() {
+        return success ? "SUCCESS" : "FAILURE";
+    }
+
+    @Override
+    public String toString() {
+        return "PaymentResult{success=" + success + "}";
+    }
 }

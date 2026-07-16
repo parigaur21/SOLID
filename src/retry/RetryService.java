@@ -9,18 +9,20 @@ public class RetryService {
                                PaymentRequest request,
                                int maxRetries) {
         if (!provider.isIdempotent()) {
-            System.out.println("Retry not allowed");
+            System.out.println("Cannot retry: this payment method is not safe to repeat.");
             return new PaymentResult(false);
         }
 
-        for (int i = 1; i <= maxRetries; i++) {
-            System.out.println("Retry attempt: " + i);
+        for (int attempt = 1; attempt <= maxRetries; attempt++) {
+            System.out.println("Retry attempt " + attempt + " for " + request);
             PaymentResult result = provider.charge(request);
             if (result.isSuccess()) {
+                System.out.println("Retry succeeded on attempt " + attempt);
                 return result;
             }
         }
 
+        System.out.println("All retry attempts failed.");
         return new PaymentResult(false);
     }
 }

@@ -6,7 +6,7 @@ import model.PaymentResult;
 public class StoreCreditProvider implements PaymentProvider {
     @Override
     public PaymentResult charge(PaymentRequest request) {
-        System.out.println("Store credit used: " + request.getAmount());
+        System.out.println("[StoreCredit] using balance: " + request.getAmount());
         return new PaymentResult(true);
     }
 

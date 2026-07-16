@@ -10,4 +10,9 @@ public class PaymentRequest {
     public double getAmount() {
         return amount;
     }
+
+    @Override
+    public String toString() {
+        return "PaymentRequest{amount=" + amount + "}";
+    }
 }
